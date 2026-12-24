@@ -1,0 +1,12 @@
+{
+  "pages_project_name": "streak-doc",
+  "production_branch": "main",
+  "docs_domain": "docs.streakjs.com",
+  "dns_record": {
+    "name": "docs.streakjs.com",
+    "type": "CNAME",
+    "ttl": 1,
+    "proxied": true
+  }
+}
+

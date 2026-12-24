@@ -1,21 +1,24 @@
+locals {
+  config = jsondecode(file("${path.module}/config.json"))
+}
+
 resource "cloudflare_pages_project" "docs" {
   account_id        = var.cloudflare_account_id
-  name              = var.pages_project_name
-  production_branch = var.production_branch
+  name              = local.config.pages_project_name
+  production_branch = local.config.production_branch
 }
 
 resource "cloudflare_pages_domain" "docs" {
   account_id   = var.cloudflare_account_id
   project_name = cloudflare_pages_project.docs.name
-  name         = var.docs_domain
+  name         = local.config.docs_domain
 }
 
 resource "cloudflare_dns_record" "docs" {
   zone_id = var.cloudflare_zone_id
-  name    = var.dns_record_name
-  type    = "CNAME"
+  name    = local.config.dns_record.name
+  type    = local.config.dns_record.type
   content = "${cloudflare_pages_project.docs.name}.pages.dev"
-  ttl     = 1 # Automatic TTL
-  proxied = true
+  ttl     = local.config.dns_record.ttl
+  proxied = local.config.dns_record.proxied
 }
-
