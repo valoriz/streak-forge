@@ -16,5 +16,4 @@ The `docs-iac.yml` workflow uses the `docs-deploy` environment:
 | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | API token with **Cloudflare Pages: Edit** and **Zone / DNS: Edit** |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Account ID |
-| `CLOUDFLARE_ZONE_ID` | Cloudflare DNS Zone ID for `streakjs.com` |
-| `ARM_ACCESS_KEY` | Azure Storage Account access key for `stdevopsinternal` |
+| `ARM_SAS_TOKEN` | Azure Storage SAS token for `stdevopsinternal` (`tf-state` container) |

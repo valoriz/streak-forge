@@ -15,7 +15,7 @@ resource "cloudflare_pages_domain" "docs" {
 }
 
 resource "cloudflare_dns_record" "docs" {
-  zone_id = var.cloudflare_zone_id
+  zone_id = local.config.cloudflare_zone_id
   name    = local.config.dns_record.name
   type    = local.config.dns_record.type
   content = "${cloudflare_pages_project.docs.name}.pages.dev"
