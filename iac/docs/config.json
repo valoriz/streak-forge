@@ -1,0 +1,13 @@
+{
+  "cloudflare_zone_id": "51d70e6d7d672e797fea62813e7e78c3",
+  "pages_project_name": "streak-doc",
+  "production_branch": "main",
+  "docs_domain": "docs.streakjs.com",
+  "dns_record": {
+    "name": "docs.streakjs.com",
+    "type": "CNAME",
+    "ttl": 1,
+    "proxied": true
+  }
+}
+
