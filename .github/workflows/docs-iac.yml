@@ -11,10 +11,6 @@ on:
         options:
           - plan
           - apply
-  pull_request:
-    paths:
-      - iac/docs/**
-      - .github/workflows/docs-iac.yml
 
 permissions:
   contents: read
@@ -58,6 +54,6 @@ jobs:
         run: terraform plan -no-color -input=false -out=tfplan
 
       - name: Terraform Apply
-        if: github.event_name == 'workflow_dispatch' && inputs.action == 'apply'
+        if: inputs.action == 'apply'
         run: terraform apply -no-color -input=false -auto-approve tfplan
 
